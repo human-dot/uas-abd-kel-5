@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+*:Zone.Identifier
+data/*
+!data/.gitkeep
+*.gz
+*.jsonl
+review_text.txt
