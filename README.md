@@ -23,9 +23,9 @@ batch end-to-end: **Docker Compose, HDFS, YARN/MapReduce, dan Apache Spark**.
 |---|---|
 | Sumber | Amazon Reviews 2023, McAuley Lab, UCSD, kategori `Amazon_Fashion` (berkas review) |
 | Tautan | https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/review_categories/Amazon_Fashion.jsonl.gz |
-| Lisensi | Tidak ada lisensi formal; pengelola menyatakan data disediakan untuk riset. Dipakai untuk keperluan akademik dan tidak didistribusikan ulang di repositori ini. Lihat https://amazon-reviews-2023.github.io |
+| Lisensi | Halaman dataset tidak mencantumkan lisensi secara eksplisit. Data disediakan oleh pengelola untuk keperluan riset. Lihat https://amazon-reviews-2023.github.io |
 | Diunduh | 2 Desember 2026 |
-| Ukuran | 2.500.939 baris, 10 kolom, 1003 MB (JSON Lines, belum dikompres) |
+| Ukuran | 2.500.939 baris, 10 kolom, 1.002,6 MB (JSON Lines, belum dikompres) |
 
 Data **tidak disertakan** di repositori ini karena terlalu besar. Unduh sendiri
 dengan langkah di bawah.
@@ -58,6 +58,10 @@ cd uas-abd-kel-5
 # 2. Unduh dan ekstrak dataset ke folder data/
 cd data
 curl -L -C - -O https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/review_categories/Amazon_Fashion.jsonl.gz
+
+gzip -t Amazon_Fashion.jsonl.gz
+wc -l < <(gunzip -c Amazon_Fashion.jsonl.gz)
+
 gunzip -k Amazon_Fashion.jsonl.gz
 cd ..
 
@@ -112,6 +116,34 @@ docker compose exec namenode hdfs dfs -get /user/hadoop/output/distribusi_rating
 
 > Catatan: data di HDFS ikut terhapus saat `docker compose down`. Ulangi langkah 4
 > dan job Spark setiap kali klaster dibuat ulang.
+
+
+Mengambil seluruh hasil CSV dari HDFS ke komputer lokal untuk visualisasi:
+
+```bash
+docker compose exec namenode hdfs dfs -get /user/hadoop/output/*_csv /data/
+```
+
+### Visualisasi Grafik Plotly
+
+Instal library yang dibutuhkan:
+
+```bash
+pip install plotly pandas
+```
+
+Pastikan seluruh folder CSV hasil analisis sudah tersedia di folder `data/`.
+
+Jalankan script visualisasi dari direktori utama repository:
+
+```bash
+python scripts/grafik_plotly.py
+```
+
+Hasil visualisasi akan disimpan di folder `grafik/`.
+
+> Catatan Windows: Ekspor grafik ke PNG menggunakan Chrome dalam mode headless. Kaleido tidak digunakan pada Windows dalam proyek ini. Pastikan Chrome tersedia.
+
 
 ## Struktur repositori
 

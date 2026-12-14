@@ -1,11 +1,3 @@
-"""
-Grafik Bab 6 (PB1-PB4) dengan Plotly.
-Angka diambil dari output Spark 02_analisis.py (Amazon Fashion, 2.473.301 ulasan).
-
-Instal:   pip install plotly pandas kaleido
-Jalankan: python grafik_plotly.py
-Hasil:    folder grafik/ berisi file .html (interaktif) dan .png (untuk laporan)
-"""
 import os
 import pandas as pd
 import plotly.graph_objects as go
@@ -160,7 +152,6 @@ produk = pd.DataFrame({
                4.026, 4.333, 4.099, 3.717, 4.592, 4.431, 3.867, 4.388, 4.005, 4.492],
 })
 RATA2 = 3.969  # rating rata-rata seluruh ulasan
-# Produk berating di bawah rata-rata diberi warna oranye supaya mudah terlihat
 warna = [ORANYE if r < RATA2 else BIRU for r in produk.rating]
 label = [f"{j:,}".replace(",", ".") + " (rating " + f"{r:.2f}".replace(".", ",") + ")"
          for j, r in zip(produk.jumlah, produk.rating)]

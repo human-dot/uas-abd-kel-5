@@ -8,8 +8,6 @@ spark = (SparkSession.builder.appName("UAS-01-Cleaning")
          .config("spark.sql.shuffle.partitions", "8")
          .getOrCreate())
 
-# Skema ditulis manual; images hanya dibaca satu field URL untuk dihitung
-# jumlahnya (isi gambar tidak disimpan)
 skema = (StructType()
          .add("rating", DoubleType())
          .add("title", StringType())
@@ -49,7 +47,7 @@ bersih = (df
 
 bersih.write.mode("overwrite").parquet(f"{HDFS}/clean/reviews_bersih")
 
-# 3. Ringkasan untuk laporan
+# 3. Ringkasan
 hasil = spark.read.parquet(f"{HDFS}/clean/reviews_bersih")
 n_akhir = hasil.count()
 print("Jumlah baris awal  :", n_awal)
